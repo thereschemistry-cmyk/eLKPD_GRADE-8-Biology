@@ -98,15 +98,27 @@
   .header-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
+    gap: 4px 0;
   }
+  /* plain text (not bubbles) so it does not look clickable */
   .meta-chip {
-    background: rgba(255,255,255,0.2);
-    border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 12.5px;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    font-size: 15px;
     font-weight: 600;
+    opacity: 0.95;
     white-space: nowrap;
+    cursor: default;
+    user-select: text;
+  }
+  .meta-chip + .meta-chip::before {
+    content: "|";
+    margin: 0 12px;
+    opacity: 0.55;
+    font-weight: 400;
   }
 
   /* ── NAV TABS ── */
@@ -1101,7 +1113,6 @@
 
 <!-- ══ EDIT TOOLBAR ══ -->
 <div id="floating-actions">
-  <button id="pdf-download-btn" onclick="downloadPDF()" title="Download PDF">📄</button>
   <div id="edit-toolbar">
     <div class="edit-hint" id="edit-hint">💡 Click any highlighted text to edit it. Click the ⬇️ button when finished to save your edited copy.</div>
     <button id="download-btn" onclick="downloadHTML()" title="Download edited HTML">⬇️</button>
@@ -1172,11 +1183,13 @@
           <div style="font-family:'Nunito',sans-serif; font-weight:900; font-size:clamp(14px,3vw,18px); color:rgba(255,255,255,0.85); letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Electronic Learner Worksheet (e-LKPD)</div>
           <h1 style="font-family:'Nunito',sans-serif; font-weight:900; font-size:clamp(28px,6vw,46px); color:white; line-height:1.12; text-shadow:0 3px 12px rgba(0,0,0,0.25); margin-bottom:14px;">Human Circulatory<br>System</h1>
           <div style="font-family:'Lato',sans-serif; font-size:15px; color:rgba(255,255,255,0.88); margin-bottom:24px;">25 PISA 2025-Based Questions · Cambridge IGCSE Life Skills</div>
-          <!-- Info chips -->
-          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-            <span style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:8px;padding:7px 16px;color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;">📚 Chapter 9 · Transport</span>
-            <span style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:8px;padding:7px 16px;color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;">🏫 Biology-Grade 8 · Middle School</span>
-            <span style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:8px;padding:7px 16px;color:white;font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;">🌐 English</span>
+          <!-- Info (plain text, not clickable-looking) -->
+          <div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;color:white;display:flex;flex-wrap:wrap;gap:4px 0;justify-content:center;align-items:center;">
+            <span>📚 Chapter 9 · Transport</span>
+            <span style="opacity:.55;margin:0 12px;font-weight:400;">|</span>
+            <span>🏫 Biology-Grade 8 · Middle School</span>
+            <span style="opacity:.55;margin:0 12px;font-weight:400;">|</span>
+            <span>🌐 English</span>
           </div>
         </div>
       </div>
@@ -1237,6 +1250,7 @@
                 <div style="font-size:12px; color:var(--gray); margin-top:2px;">Science Education Lecturer</div>
               </div>
             </div>
+
           </div>
         </div>
 
@@ -2821,7 +2835,6 @@
   <p style="font-size:13px;color:var(--gray);text-align:center;margin:4px 0 10px;">Sending emails your full answers (including your written responses) to your teacher for marking, and emails you a confirmation copy for your own records.</p>
   <div class="btn-group" style="justify-content:center;margin-top:8px;">
     <button class="btn btn-primary" onclick="updateScore()">🔄 Refresh Score</button>
-    <button class="btn btn-outline" onclick="downloadPDF()">📄 Download PDF</button>
     <button id="send-teacher-btn" class="btn btn-success" onclick="sendToTeacher()" title="Emails your full answers (including written responses) to your teacher, and sends you a confirmation copy">📧 Send to Teacher</button>
   </div>
 </section>
